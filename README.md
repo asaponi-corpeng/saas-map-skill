@@ -117,7 +117,7 @@ saas-map-skill/
 
 ## 動作要件
 
-- Claude Code（claude.ai/code または CLI）
+- Claude Code（CLI / Mac デスクトップアプリ / claude.ai/code）
 - インターネット接続（Google favicon API へのアクセスに使用）
 
 ---

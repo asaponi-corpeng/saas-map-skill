@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --back-office:#4A7EBB;
+    --company-wide:#6E9297;
+    --front-office:#F0940A;
+    --product:#2E6B33;
+    --border:#9aa0a6;
+    --chip-border:#d5d9de;
+    --ink:#1f2328;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    background:#fff;color:var(--ink);
+    padding:32px 40px;
+  }
+  .canvas{max-width:1360px;margin:0 auto}
+  header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+  header h1{font-size:24px;font-weight:900;letter-spacing:.02em}
+  header .meta{font-size:12px;color:#5f6368;text-align:right;line-height:1.6}
+  .band{display:flex;gap:14px;margin-bottom:14px}
+  .band-label{
+    flex:0 0 168px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:19px;font-weight:700;letter-spacing:.06em;
+    border-radius:2px;padding:18px 8px;text-align:center;line-height:1.5;
+  }
+  .band-body{flex:1;display:flex;flex-wrap:wrap;gap:12px 16px;align-content:flex-start;padding:2px 0}
+  .cat{display:flex;flex-direction:column;gap:7px;min-width:120px}
+  .cat-head{
+    border:1.5px solid var(--ink);border-radius:4px;background:#fff;
+    font-size:12.5px;font-weight:700;text-align:center;padding:3px 12px;white-space:nowrap;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;max-width:340px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--chip-border);border-radius:6px;background:#fbfcfd;
+    padding:4px 8px 4px 6px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;
+    box-shadow:0 1px 1px rgba(0,0,0,.04);
+  }
+  .chip img{width:16px;height:16px;border-radius:3px;flex:0 0 16px}
+  .chip .fb{
+    width:16px;height:16px;border-radius:3px;flex:0 0 16px;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:#fff;font-size:9px;font-weight:700;
+  }
+  .chip .n{color:#5f6368;font-size:10px;font-weight:400;margin-left:1px}
+  .bo .band-label{background:var(--back-office)}
+  .cw .band-label{background:var(--company-wide)}
+  .fo .band-label{background:var(--front-office)}
+  .pr .band-label{background:var(--product)}
+  footer{margin-top:18px;font-size:11px;color:#80868b;display:flex;justify-content:space-between}
+  .legend{display:flex;gap:14px;align-items:center}
+  .legend .chip{pointer-events:none}
+  @media print{
+    body{padding:10mm}
+    .chip{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <header>
+    <h1>__TITLE__</h1>
+    <div class="meta">
+      __META__
+    </div>
+  </header>
+
+  <!-- ============ バックオフィス ============ -->
+  <div class="band bo">
+    <div class="band-label">バックオフィス</div>
+    <div class="band-body" id="band-bo"></div>
+  </div>
+
+  <!-- ============ 全社横断 ============ -->
+  <div class="band cw">
+    <div class="band-label">全社横断</div>
+    <div class="band-body" id="band-cw"></div>
+  </div>
+
+  <!-- ============ フロントオフィス ============ -->
+  <div class="band fo">
+    <div class="band-label">フロント<br>オフィス</div>
+    <div class="band-body" id="band-fo"></div>
+  </div>
+
+  <!-- ============ プロダクト ============ -->
+  <div class="band pr">
+    <div class="band-label">プロダクト</div>
+    <div class="band-body" id="band-pr"></div>
+  </div>
+
+  <footer>
+    <div>カテゴリ分類はアプリの主用途・担当部署に基づく暫定分類です。ロゴは各サービス公式サイトのfaviconを表示しています。</div>
+    <div>Generated with Claude</div>
+  </footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+
+const PALETTE = ["#4A7EBB","#6E9297","#F0940A","#2E6B33","#8E44AD","#C0392B","#16A085"];
+function initialAvatar(name){
+  const d = document.createElement("span");
+  d.className = "fb";
+  d.style.background = PALETTE[[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%PALETTE.length];
+  d.textContent = name.replace(/^freee/i,"f").charAt(0).toUpperCase();
+  return d;
+}
+
+for (const [bandId, cats] of Object.entries(DATA)) {
+  const band = document.getElementById(bandId);
+  for (const [catName, apps] of cats) {
+    const cat = document.createElement("div");
+    cat.className = "cat";
+    const head = document.createElement("div");
+    head.className = "cat-head";
+    head.textContent = catName;
+    cat.appendChild(head);
+    const chips = document.createElement("div");
+    chips.className = "chips";
+    for (const [name, domain, count] of apps) {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      const img = document.createElement("img");
+      img.src = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+      img.alt = "";
+      img.onerror = () => img.replaceWith(initialAvatar(name));
+      img.onload = () => { if (img.naturalWidth <= 16) { /* keep: google returns 16px globe fallback too */ } };
+      chip.appendChild(img);
+      chip.appendChild(document.createTextNode(name));
+      if (count > 0) {
+        const n = document.createElement("span");
+        n.className = "n";
+        n.textContent = count;
+        chip.appendChild(n);
+      }
+      chips.appendChild(chip);
+    }
+    cat.appendChild(chips);
+    band.appendChild(cat);
+  }
+}
+</script>
+</body>
+</html>

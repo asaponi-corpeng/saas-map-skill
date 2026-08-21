@@ -1,6 +1,6 @@
-# saas-map — Claude Code Skill
+# saas-map — Claude Skill
 
-企業が利用するSaaS・アプリ一覧から、公式ロゴ（favicon）付きの **SaaS利用マップ／カオスマップHTML** を生成する Claude Code スキルです。
+企業が利用するSaaS・アプリ一覧から、公式ロゴ（favicon）付きの **SaaS利用マップ／カオスマップHTML** を生成する Claude Skill です。
 
 ![SaaS利用マップのサンプルイメージ](https://img.shields.io/badge/output-HTML%20%281%E6%9E%9A%E3%82%82%E3%81%AE%E3%83%BB%E5%8D%B0%E5%88%B7%E5%8F%AF%29-blue)
 
@@ -117,7 +117,7 @@ saas-map-skill/
 
 ## 動作要件
 
-- Claude Code（CLI / Mac デスクトップアプリ / claude.ai/code）
+- Claude Code（CLI）/ Claude Desktop / claude.ai
 - インターネット接続（Google favicon API へのアクセスに使用）
 
 ---
